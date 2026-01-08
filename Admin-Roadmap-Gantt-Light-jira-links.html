@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Web App v4 - Sprint Roadmap</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F8FAFB 0%, #FFFFFF 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            padding: 40px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header .date-range {
+            font-size: 14px;
+            color: #419741;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #419741 0%, #52b852 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(65, 151, 65, 0.2);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px) rotate(-1deg);
+            box-shadow: 0 4px 16px rgba(65, 151, 65, 0.3);
+        }
+
+        /* Roadmap timeline */
+        .roadmap {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        /* Sprint header */
+        .sprint-header {
+            display: grid;
+            grid-template-columns: 120px repeat(5, 1fr);
+            gap: 0;
+            margin-bottom: 0;
+        }
+
+        .sprint-col {
+            text-align: center;
+            padding: 16px 8px;
+            background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+            border: 1px solid #CBD5E1;
+        }
+
+        .sprint-col:first-child {
+            border-top-left-radius: 16px;
+            background: linear-gradient(135deg, #419741 0%, #52b852 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sprint-col:last-child {
+            border-top-right-radius: 16px;
+        }
+
+        .sprint-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        .sprint-date {
+            font-size: 11px;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        /* Timeline rows */
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 120px repeat(5, 1fr);
+            gap: 0;
+            position: relative;
+            min-height: 100px;
+            border-left: 1px solid #CBD5E1;
+            border-right: 1px solid #CBD5E1;
+        }
+
+        .timeline-row:last-child {
+            border-bottom: 1px solid #CBD5E1;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+
+        .dev-label {
+            padding: 20px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1E293B;
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+            border-bottom: 1px solid #CBD5E1;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-row:last-child .dev-label {
+            border-bottom-left-radius: 16px;
+        }
+
+        .sprint-slot {
+            border-right: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            background: #FAFBFC;
+            position: relative;
+        }
+
+        .timeline-row:last-child .sprint-slot:last-child {
+            border-bottom-right-radius: 16px;
+        }
+
+        /* Module cards - positioned absolutely to span across grid */
+        .module-card {
+            position: absolute;
+            height: 70px;
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            top: 15px;
+            z-index: 1;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px) rotate(1deg) scale(1.02);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        /* Section background overlays */
+        .section-overlay {
+            position: absolute;
+            top: 50px;
+            bottom: 0;
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .adhoc-overlay {
+            left: calc(120px + 50.5%);
+            width: calc(200% / 6 - 1%);
+            background: rgba(220, 38, 38, 0.04);
+            border: 2px dashed rgba(220, 38, 38, 0.15);
+        }
+
+        .hardening-overlay {
+            left: calc(120px + 83.5%);
+            width: calc(100% / 6 - 1%);
+            background: rgba(196, 214, 0, 0.06);
+            border: 2px dashed rgba(196, 214, 0, 0.2);
+        }
+
+        /* Section labels above sprint headers */
+        .section-header {
+            position: absolute;
+            top: 0;
+            font-size: 10px;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-align: center;
+            padding: 4px 8px;
+            background: rgba(241, 245, 249, 0.9);
+            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+        }
+
+        .module-card .title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .module-card .meta {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Color schemes */
+        .josh-card {
+            background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+        }
+
+        .viktor-card {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+        }
+
+        .derrick-card {
+            background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+        }
+
+        .collab-card {
+            background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+        }
+
+        .hardening-card {
+            background: linear-gradient(135deg, #C4D600 0%, #D4E617 100%);
+            border: 2px solid #419741;
+        }
+
+        .hardening-card .title,
+        .hardening-card .meta {
+            color: #2D6B2D;
+        }
+
+        /* Out of Office card */
+        .oo-card {
+            background: repeating-linear-gradient(
+                45deg,
+                #E2E8F0,
+                #E2E8F0 10px,
+                #CBD5E1 10px,
+                #CBD5E1 20px
+            );
+            border: 2px dashed #94A3B8;
+        }
+
+        .oo-card .title,
+        .oo-card .meta {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        /* Milestone marker */
+        .milestone {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #C4D600 0%, #419741 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(196, 214, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 2px 8px rgba(196, 214, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 4px 16px rgba(196, 214, 0, 0.5);
+            }
+        }
+
+        /* Legend */
+        .legend {
+            margin-top: 30px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 32px;
+            height: 20px;
+            border-radius: 8px;
+        }
+
+        .legend-text {
+            font-size: 13px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* CSG branding */
+        .branding {
+            margin-top: 20px;
+            text-align: center;
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .branding strong {
+            color: #419741;
+            font-weight: 700;
+        }
+    
+/* Added: make module cards with Jira links clickable */
+.module-card[data-jira-url]{cursor:pointer;}
+.module-card[data-jira-url]:hover{filter:brightness(0.98);} 
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div>
+<h1>Admin Web App v2 Roadmap</h1>
+<div class="subtitle">5 Admin Modules • Conservative Target: March 22, 2026</div>
+</div>
+<div class="header-right">
+<div class="date-range">Jan 12 — Mar 22, 2026</div>
+<button class="download-btn" onclick="window.print()">Download PDF</button>
+</div>
+</div>
+<div class="roadmap">
+<!-- Sprint headers -->
+<div class="sprint-header">
+<div class="sprint-col">TEAM</div>
+<div class="sprint-col">
+<div class="sprint-label">Sprint 13</div>
+<div class="sprint-date">Jan 12-25</div>
+</div>
+<div class="sprint-col">
+<div class="sprint-label">Sprint 14</div>
+<div class="sprint-date">Jan 26-Feb 8</div>
+</div>
+<div class="sprint-col">
+<div class="sprint-label">Sprint 15</div>
+<div class="sprint-date">Feb 9-22</div>
+</div>
+<div class="sprint-col">
+<div class="sprint-label">Sprint 16</div>
+<div class="sprint-date">Feb 23-Mar 8</div>
+</div>
+<div class="sprint-col">
+<div class="sprint-label">Sprint 17</div>
+<div class="sprint-date">Mar 9-22</div>
+</div>
+</div>
+<!-- Josh row -->
+<div class="timeline-row">
+<div class="dev-label">Josh</div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<!-- Barge Admin spans Sprint 13-15 -->
+<div class="module-card josh-card" data-jira-url="https://csgsolutions.atlassian.net/browse/BOPS-3517" style="left: calc(120px + 0.5%); width: calc(60% - 1%);">
+<div class="title">Barge Admin</div>
+<div class="meta">Complete Feb 22</div>
+<div class="milestone">✓</div>
+</div>
+<!-- Ad Hoc Support spans Sprint 16-17 -->
+<div class="module-card collab-card" style="left: calc(120px + 60.5%); width: calc(30%); z-index: 3;">
+<div class="title">Ad Hoc Support</div>
+<div class="meta">As Needed</div>
+</div>
+<!-- Hardening starts mid-Sprint 17 -->
+<div class="module-card hardening-card" style="left: calc(120px + 80.5%); width: calc(9%); z-index: 4;">
+<div class="title">Hardening</div>
+<div class="meta">As Needed</div>
+</div>
+</div>
+<!-- Viktor row -->
+<div class="timeline-row">
+<div class="dev-label">Viktor</div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<!-- Out of Office - Sprint 13 -->
+<div class="module-card oo-card" style="left: calc(120px + 0.5%); width: calc(20% - 1%);">
+<div class="title">Out of Office</div>
+<div class="meta">Jan 12-23</div>
+</div>
+<!-- River Admin spans Sprint 14 through mid-Sprint 16 -->
+<div class="module-card viktor-card" data-jira-url="https://csgsolutions.atlassian.net/browse/BOPS-3535" style="left: calc(120px + 20.5%); width: calc(50% - 1%);">
+<div class="title">River Admin</div>
+<div class="meta">Complete Mar 8</div>
+<div class="milestone">✓</div>
+</div>
+<!-- Ad Hoc Support spans late Sprint 16 through Sprint 17 -->
+<div class="module-card collab-card" style="left: calc(120px + 70.5%); width: calc(20%); z-index: 3;">
+<div class="title">Ad Hoc Support</div>
+<div class="meta">As Needed</div>
+</div>
+<!-- Hardening starts mid-Sprint 17 -->
+<div class="module-card hardening-card" style="left: calc(120px + 80.5%); width: calc(9%); z-index: 4;">
+<div class="title">Hardening</div>
+<div class="meta">As Needed</div>
+</div>
+</div>
+<!-- Derrick row -->
+<div class="timeline-row">
+<div class="dev-label">Derrick</div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<div class="sprint-slot"></div>
+<!-- Customer + Commodity Admin - Sprint 13 -->
+<div class="module-card derrick-card" data-jira-url="https://csgsolutions.atlassian.net/issues/?jql=key%20in%20(BOPS-3516%2C%20BOPS-3534)" style="left: calc(120px + 0.5%); width: calc(20% - 1%);">
+<div class="title">Customer + Commodity</div>
+<div class="meta">Complete Jan 25</div>
+<div class="milestone">✓</div>
+</div>
+<!-- Facility Admin - Sprint 14 -->
+<div class="module-card derrick-card" data-jira-url="https://csgsolutions.atlassian.net/browse/BOPS-3522" style="left: calc(120px + 20.5%); width: calc(20% - 1%);">
+<div class="title">Facility Admin</div>
+<div class="meta">Complete Feb 8</div>
+<div class="milestone">✓</div>
+</div>
+<!-- Vendor Admin - Sprint 15 -->
+<div class="module-card derrick-card" data-jira-url="https://csgsolutions.atlassian.net/browse/BOPS-3532" style="left: calc(120px + 40.5%); width: calc(20% - 1%);">
+<div class="title">Vendor Admin</div>
+<div class="meta">Complete Feb 22</div>
+<div class="milestone">✓</div>
+</div>
+<!-- Ad Hoc Support spans Sprint 16-17 -->
+<div class="module-card collab-card" style="left: calc(120px + 60.5%); width: calc(30%); z-index: 3;">
+<div class="title">Ad Hoc Support</div>
+<div class="meta">As Needed</div>
+</div>
+<!-- Hardening starts mid-Sprint 17 -->
+<div class="module-card hardening-card" style="left: calc(120px + 80.5%); width: calc(9%); z-index: 4;">
+<div class="title">Hardening</div>
+<div class="meta">As Needed</div>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="legend">
+<div style="font-weight: 600; color: #334155; margin-right: 16px;">Legend:</div>
+<div class="legend-item">
+<div class="legend-color josh-card"></div>
+<div class="legend-text">Josh — Barge Admin</div>
+</div>
+<div class="legend-item">
+<div class="legend-color viktor-card"></div>
+<div class="legend-text">Viktor — River Admin</div>
+</div>
+<div class="legend-item">
+<div class="legend-color derrick-card"></div>
+<div class="legend-text">Derrick — 3 Modules</div>
+</div>
+<div class="legend-item">
+<div class="legend-color collab-card"></div>
+<div class="legend-text">Ad Hoc Support</div>
+</div>
+<div class="legend-item">
+<div class="legend-color hardening-card"></div>
+<div class="legend-text">Hardening Sprint</div>
+</div>
+<div class="legend-item">
+<div class="legend-color oo-card"></div>
+<div class="legend-text">Out of Office</div>
+</div>
+</div>
+<div class="branding">
+<strong>CSG SOLUTIONS</strong> • Igniting Data • Empowering People
+        </div>
+</div>
+<script>(function () {
+  function getTitle(card) {
+    var t = card.querySelector('.title');
+    return t ? t.textContent.trim() : '';
+  }
+
+  document.querySelectorAll('.module-card[data-jira-url]').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      var url = card.getAttribute('data-jira-url');
+      if (!url) return;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Optional: allow Ctrl/Cmd+Click to copy link without navigating
+    card.addEventListener('auxclick', function (e) {
+      // Middle-click behaves as normal click opening a new tab.
+      if (e.button === 1) {
+        var url = card.getAttribute('data-jira-url');
+        if (!url) return;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    });
+  });
+})();</script></body>
+</html>
